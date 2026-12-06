@@ -137,8 +137,14 @@ ol.tl{list-style:none;margin:12px 0 0;padding:0}
 .ev.past{opacity:.45}
 .ev.cur .t{color:var(--olive)}
 .ev.cur::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--olive)}
+.ev.job h3::after{content:"Your job";font:italic 14px "EB Garamond",serif;color:var(--bg);background:var(--olive);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap}
 .earlier button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;padding:0;font-size:17px;color:var(--soft);font-style:italic}
 .earlier span{font-style:normal;font-size:15px}
+.dayline{list-style:none;margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-family:'Pinyon Script',cursive;font-size:26px;color:var(--ink)}
+/* the Villa and Day Room sit past the carpark, off the drawn map */
+.zone{position:absolute;border:1.5px dashed rgba(29,23,20,.4);border-radius:50%;pointer-events:none;transition:background .6s,border-color .6s}
+.zone.live{background:color-mix(in srgb,var(--olive) 24%,transparent);border:1.5px solid var(--olive)}
+.maplbl{position:absolute;transform:translateX(-50%);font-family:'Pinyon Script',cursive;font-size:calc(var(--mw,400px)*.027);line-height:1;text-align:center;white-space:nowrap;color:#1d1714;pointer-events:none}
 .nowline{display:flex;align-items:center;gap:10px;color:var(--olive);font-size:15px;font-style:italic;margin:-1px 0}
 .nowline::after{content:"";flex:1;height:1px;background:var(--olive)}
 
@@ -289,7 +295,7 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
     <span id="simText"></span>
     <div class="row">
       <button id="play">Play</button>
-      <input type="range" id="simRange" min="420" max="1410" step="1" aria-label="Rehearse a time of day">
+      <input type="range" id="simRange" min="660" max="2250" step="1" aria-label="Rehearse a time of day">
       <output id="simVal"></output>
     </div>
   </div>
@@ -332,7 +338,7 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
 <script>
 {
 /* ================= The day ================= */
-const DAY = '2026-12-08', TZ = 'Australia/Melbourne';
+const DAY = '2026-12-08', DAY2 = '2026-12-09', TZ = 'Australia/Melbourne';
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=Stones+of+the+Yarra+Valley+14+St+Huberts+Road+Coldstream+VIC';
 
 // x,y are positions on the illustrated map (946 × 990). pin points at another place's marker.
@@ -340,13 +346,15 @@ const LOC = {
   chapel:{n:'The Chapel', x:178, y:205, r:150, d:'Arrival from 4:45pm for the 5:00pm ceremony. The group photo is taken out the front.'},
   dairy:{n:'The Dairy', x:412, y:148, r:115, d:'Cocktail hour from about 6:00pm: drinks, canapés and gelati.'},
   vines:{n:'The vines', x:545, y:92, r:75, d:'Family photos, among the vines near The Dairy.'},
-  barn:{n:'The Barn', x:535, y:262, r:165, d:'Reception from 7:00pm until 11:00pm. The wedding party waits in the Private Suite before the entrance.'},
-  suite:{n:'Private Suite', pin:'barn', d:'At The Barn. Wedding party standby before the entrance.'},
+  barn:{n:'The Barn', x:535, y:262, r:165, d:'Reception from 7:00pm until 11:00pm. The wedding party gathers in the Wedding Suite before the entrance.'},
+  suite:{n:'Wedding Suite', pin:'barn', d:'At The Barn. The wedding party gathers here from 6:45pm to get ready for the entrance.'},
   carpark:{n:'Carpark', x:842, y:425, r:125, d:'Parking on site. Please book taxis ahead; Ubers are limited out here.'},
   entry:{n:'Entry', x:560, y:948, r:85, d:'The entry drive from St Huberts Road.'},
-  villa:{n:'The Villa', d:'Not on the venue map. The groom and groomsmen walk from here to The Chapel at about 4:40pm.'},
-  dayroom:{n:'Day Room', d:'Not on the venue map. Open from 7:30am.'},
-  tuscan:{n:'Tuscan Suite', d:'Not on the venue map. Check-in from 1:00pm.'}
+  villa:{n:'The Villa', x:865, y:548, r:70, d:'Past the carpark, off the drawn map. The groomsmen get ready here, and walk to The Chapel at 4:30pm.'},
+  dayroom:{n:'Day Room', pin:'villa', d:'Past the carpark, off the drawn map. Open from 7:30am. Drop the car in the Day Room carpark.'},
+  tuscan:{n:'Tuscan Suite', d:'Not on the venue map. Check-in from 1:00pm. Ask about access to the Villa.'},
+  meletos:{n:'Meletos', d:'Not on the venue map. Breakfast on Wednesday, 8:00 to 9:30am.'},
+  cellar:{n:'Cellar door', d:'Not on the venue map. Recovery drinks on Wednesday from about 11:30am.'}
 };
 const ROUTES = {
   'chapel-dairy':'M150 300C220 322 282 312 330 305C356 270 384 222 425 186',
@@ -355,25 +363,39 @@ const ROUTES = {
   'vines-dairy':'M540 100C500 120 460 150 425 186',
   'vines-barn':'M540 100C470 160 380 250 372 330C402 382 452 402 525 410',
   'entry-chapel':'M565 960C470 880 360 820 270 705C185 600 55 480 38 340',
-  'carpark-barn':'M780 430C730 446 680 444 620 412'
+  'carpark-barn':'M780 430C730 446 680 444 620 412',
+  'villa-chapel':'M865 548C850 505 790 470 700 446C600 430 470 450 372 330C330 305 230 322 150 300'
 };
 
-// t start, e end, ap approximate, tbc = still to confirm
+// t start, e end (times past 24:00 are Wednesday 9 Dec), ap approximate, mc = MC only, job = Jordan's job, tbc = still to confirm
+// say = MC lines [lead, words]; cue = MC note
 const EV = [
-  {t:'07:30',e:'13:00',title:'The Day Room opens',loc:'dayroom'},
-  {t:'13:00',e:'14:00',title:'Tuscan Suite check-in',loc:'tuscan'},
-  {t:'14:00',e:'14:45',title:'Groomsmen photo shoot',who:'Luke and the groomsmen'},
+  {t:'07:30',e:'12:30',title:'The Day Room opens',loc:'dayroom'},
+  {t:'11:30',e:'12:30',title:'Leave The Lakes'},
+  {t:'12:30',e:'13:00',title:'Arrive at The Farmhouse',loc:'dayroom',note:'Drop the car at the Day Room carpark.'},
+  {t:'13:00',e:'14:00',title:'Tuscan Suite check-in',loc:'tuscan',note:'Ask about access to the Villa.'},
+  {t:'13:00',e:'14:00',title:'Refreshments, unload and get dressed'},
+  {t:'14:00',e:'14:45',title:'Groomsmen photo and video shoot',who:'Luke and the groomsmen',note:'Photos with Evia, video with Pia.'},
+  {t:'14:45',e:'15:00',title:'Shoot ends, move to the Villa',loc:'villa'},
   {t:'14:45',e:'15:00',title:'Rings to the Day Room',loc:'dayroom',who:'Jordan'},
-  {t:'16:15',e:'16:40',ap:1,title:'Gifts for Matteo, then photos'},
-  {t:'16:40',e:'16:45',ap:1,title:'Walk to The Chapel',loc:'chapel',from:'villa',who:'Luke, Jordan and the groomsmen',note:'From the villa to The Chapel.'},
+  {t:'15:00',e:'15:15',title:'Ciabatta rolls and cheese platter arrive',loc:'villa'},
+  {t:'15:00',e:'15:30',title:'Girls and page boys get dressed'},
+  {t:'15:15',e:'16:00',title:'Chill, relax and enjoy',loc:'villa',note:'Until 4:00pm.'},
+  {t:'16:15',e:'16:30',title:'Gifts to Matteo and Lucius',loc:'villa',note:'In the Villa, with the photographer and videographer.'},
+  {t:'16:30',e:'16:45',title:'Walk to The Chapel',loc:'chapel',from:'villa',who:'Luke, Jordan and the groomsmen',note:'Leave between 4:30 and 4:40pm to arrive at 4:45pm. Two cars are driven over too.'},
   {t:'16:45',e:'17:00',title:'Guests arrive',loc:'chapel',note:'Suggested guest arrival, for a 5:00pm start.',from:'entry'},
-  {t:'16:45',e:'17:00',ap:1,title:'At the altar',loc:'chapel',who:'Jordan, Luke and Dylan',note:'Dylan then leaves to join the flower boys, Matteo and Lucius.'},
-  {t:'17:00',e:'18:00',title:'Ceremony',loc:'chapel',note:'Dylan walks Matteo and Lucius down the aisle. Celebrant: Megan Thompson.'},
-  {t:'18:00',e:'18:05',ap:1,title:'Group photo with the drone',loc:'chapel',note:'Straight after the ceremony, in front of The Chapel. Everyone in.'},
-  {t:'18:05',e:'18:45',ap:1,title:'Cocktail hour',loc:'dairy',from:'chapel',note:'Drinks, canapés and gelati. Madina and Luke join before their wedding shoots.'},
-  {t:'18:15',e:'18:30',ap:1,title:'Family photos',loc:'vines',from:'dairy',who:'Family and wedding party',note:'Among the vines near The Dairy.'},
+  {t:'16:45',e:'16:50',title:'Groomsmen to the back room',loc:'chapel',who:'Groomsmen, with the parents',note:'Emily, Matteo and Lucius wait outside The Chapel with Tamina and the flower girls.'},
+  {t:'16:50',e:'16:55',title:'Groomsmen guided to the aisle',loc:'chapel'},
+  {t:'16:55',e:'17:00',ap:1,title:'Final checks, doors close',loc:'chapel',note:'Luke confirms with the coordinator and celebrant. The coordinator takes Dylan outside to the boys, Emily and Taz are shown to their seats, then the doors close.'},
+  {t:'17:00',e:'17:35',title:'Ceremony',loc:'chapel',note:'Aisle walk: 1. Dylan and the boys · 2. Nadia and two flower girls · 3. Tamina and Lili · 4. Sofi · 5. Madina with her mum. Celebrant: Megan Thompson. Ends around 5:30 to 5:40pm.'},
+  {t:'17:40',e:'17:45',ap:1,title:'Petal toss',loc:'chapel',note:'The celebrant announces it.'},
+  {t:'17:45',e:'17:50',ap:1,title:'Group photo with the drone',loc:'chapel',note:'After the petal toss, in front of The Chapel. Everyone in.'},
+  {t:'17:50',e:'18:00',ap:1,title:'Guests to The Dairy',loc:'dairy',from:'chapel',note:'Madina and Luke lead guests over. Gelato scoop photo at The Dairy.'},
+  {t:'17:50',e:'18:00',ap:1,title:'Family photos',loc:'vines',from:'chapel',who:'Family and wedding party',note:'About 10 minutes for 9 groupings.'},
+  {t:'18:00',e:'18:45',title:'Cocktail hour',loc:'dairy',note:'Drinks, canapés and gelati.'},
+  {t:'18:00',e:'18:30',ap:1,title:'Bridal party portraits',who:'Wedding party'},
   {t:'18:45',e:'18:55',title:'Guests take their seats',loc:'barn',from:'dairy',note:'Wedding party portraits may overlap with seating.'},
-  {t:'18:55',e:'19:00',title:'Wedding party on standby',loc:'suite',who:'Wedding party',note:'In the Private Suite by 6:55pm, ready for the entrance.'},
+  {t:'18:45',e:'19:00',title:'Wedding party gathers',loc:'suite',who:'Wedding party',note:'In the Wedding Suite at The Barn, getting ready for the entrance.'},
   {t:'18:55',e:'19:00',title:'Welcome and housekeeping',loc:'barn',note:'Napkins ready: everyone twirls them as the wedding party comes in.'},
   {t:'19:00',e:'19:10',title:'Wedding party entrance',loc:'barn',note:'Parents, then the bridal party, then Madina and Luke.'},
   {t:'19:10',e:'19:50',title:'Entrée served',loc:'barn'},
@@ -389,7 +411,10 @@ const EV = [
   {t:'22:00',e:'22:45',title:'Photo and video coverage ends',loc:'barn'},
   {t:'22:45',e:'22:50',title:'Last song',loc:'barn'},
   {t:'22:50',e:'23:00',title:'Sparkler farewell',loc:'barn',note:'Follow the Stones team outside and form two lines.'},
-  {t:'23:00',e:'23:30',title:'Reception ends',loc:'carpark',from:'barn',note:'Taxis booked ahead; Ubers are limited out here.'}
+  {t:'23:00',e:'23:30',title:'Reception ends',loc:'carpark',from:'barn',note:'Taxis booked ahead; Ubers are limited out here.'},
+  {t:'32:00',e:'33:30',title:'Breakfast at Meletos',loc:'meletos',note:'Go in your own time. Continental and oriental breakfast.'},
+  {t:'35:00',e:'35:30',title:'Check out of the Villa, load the cars',loc:'villa'},
+  {t:'35:30',e:'37:30',ap:1,title:'Recovery drinks',loc:'cellar',note:'Meet at the cellar door.'}
 ];
 const DETAILS = [
   {h:'Arrival',p:'Guests are asked to arrive at 4:45pm for a 5:00pm ceremony at The Chapel.'},
@@ -414,8 +439,8 @@ const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('o
 /* Melbourne time, whatever the phone's own time zone */
 const MEL = new Intl.DateTimeFormat('en-AU',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const mel = () => { const p={}; MEL.formatToParts(new Date()).forEach(x=>p[x.type]=x.value); return {date:p.year+'-'+p.month+'-'+p.day, min:(+p.hour%24)*60 + +p.minute + +p.second/60}; };
-const isLive = () => mel().date===DAY;
-const nowMin = () => isLive() ? mel().min : S.sim;
+const isLive = () => { const d=mel().date; return d===DAY||d===DAY2; };
+const nowMin = () => { if(!isLive()) return S.sim; const m=mel(); return m.date===DAY2 ? m.min+1440 : m.min; };
 
 const off = i => S.shifts.reduce((a,s)=> mins(EV[i].t)>=s.from ? a+s.by : a, 0);
 const evs = () => EV.map((e,i)=>({...e,i,s:mins(e.t)+off(i),f:mins(e.e)+off(i),o:off(i)})).sort((a,b)=>a.s-b.s||a.i-b.i);
@@ -465,6 +490,7 @@ $('#replay').addEventListener('click',()=>window.replayIntro&&window.replayIntro
 function renderNow(){
   const {n,cur,also,next,list}=state();
   $('#clock').textContent=f12(n);
+  const wed=n>=1440, sub=$('header .sub'); if(sub&&sub.dataset.wed!==String(wed)){ sub.dataset.wed=wed; sub.innerHTML=wed?'Wednesday 9 December<span class="wide"> · Recovery day</span>':'Tuesday 8 December<span class="wide"> · Stones of the Yarra Valley</span>'; }
   let h='';
   const ev=cur||next;
   if(cur){
@@ -494,12 +520,13 @@ function renderNow(){
 /* ---------- order of the day ---------- */
 function renderList(){
   const {n,list,cur}=state();
-  let h='', lined=false;
+  let h='', lined=false; S.wedLine=0;
   const done=list.filter(e=>e.f<=n&&!(cur&&cur.i===e.i));
   if(done.length) h+='<li class="earlier"><button id="earlierBtn" aria-expanded="'+!!S.showPast+'">'+(S.showPast?'Hide earlier':'Earlier today')+' <span>'+done.length+' done</span></button></li>';
   list.forEach(e=>{
     if(!S.showPast&&e.f<=n&&!(cur&&cur.i===e.i)) return;
     if(!lined && e.s>n){ lined=true; if(!cur) h+='<li class="nowline">Now, '+f12(n)+'</li>'; }
+    if(e.s>=1440&&!S.wedLine){ S.wedLine=1; h+='<li class="dayline">Recovery · Wednesday 9 December</li>'; }
     const [tm,ap]=hm(e.s), past=e.f<=n, isCur=cur&&cur.i===e.i;
     h+='<li class="ev'+(past?' past':'')+(isCur?' cur':'')+'" id="ev'+e.i+'">'+
       '<div class="t">'+(e.ap?'~':'')+tm+'<small>'+ap+'</small>'+(e.o?'<s>'+f12(mins(e.t))+'</s>':'')+'</div>'+
@@ -515,7 +542,7 @@ function renderList(){
 /* ---------- the map ---------- */
 const MW=946, MH=990;
 const PINS=Object.keys(LOC).filter(k=>LOC[k].x!=null);
-$('#pins').innerHTML=PINS.map(k=>'<button class="pin" data-pin="'+k+'" style="left:'+(LOC[k].x/MW*100)+'%;top:'+(LOC[k].y/MH*100)+'%" aria-label="'+LOC[k].n+'"><span class="lb"></span></button>').join('');
+$('#pins').innerHTML='<span class="zone" id="villaZone" style="left:'+(790/MW*100)+'%;top:'+(478/MH*100)+'%;width:'+(150/MW*100)+'%;height:'+(108/MH*100)+'%"></span><span class="maplbl" style="left:'+(865/MW*100)+'%;top:'+(488/MH*100)+'%">The Villa<br>&amp; Day Room</span>'+PINS.map(k=>'<button class="pin" data-pin="'+k+'" style="left:'+(LOC[k].x/MW*100)+'%;top:'+(LOC[k].y/MH*100)+'%" aria-label="'+LOC[k].n+'"><span class="lb"></span></button>').join('');
 const plane=$('#plane'), stage=$('#stage'), tilt=$('#tilt');
 let raf=0, litKey='';
 function light(k){
@@ -529,6 +556,7 @@ function renderMap(){
   const {n,cur,next,list}=state();
   const ev=cur||next, live=ev&&pinOf(ev.loc);
   document.querySelectorAll('.pin').forEach(p=>{ const k=p.dataset.pin; p.classList.toggle('live',k===live); p.querySelector('.lb').textContent=cur?'Now':'Next'; });
+  $('#villaZone').classList.toggle('live',live==='villa');
   if(live!==litKey){ litKey=live; light(live); }
   const k=S.sel||(ev&&ev.loc&&LOC[ev.loc]?ev.loc:null);
   if(k){
@@ -549,7 +577,7 @@ function renderMap(){
 // tapping a place shows its details below the map; tap again to go back to what's live
 const pick=k=>{ S.sel = S.sel===k ? null : k; clearTimeout(pick.h); if(S.sel) pick.h=setTimeout(()=>{ S.sel=null; renderMap(); },20000); renderMap(); };
 $('#pins').addEventListener('click',e=>{ const p=e.target.closest('.pin'); if(p) pick(p.dataset.pin); });
-const ro=new ResizeObserver(()=>light(litKey)); ro.observe(plane);
+const ro=new ResizeObserver(()=>{ plane.style.setProperty('--mw',plane.clientWidth+'px'); light(litKey); }); ro.observe(plane);
 // gentle 3D tilt that follows the pointer
 const tiltTo=(x,y)=>{ tilt.style.setProperty('--ry',(x*7).toFixed(2)+'deg'); tilt.style.setProperty('--rx',(14-y*7).toFixed(2)+'deg'); };
 stage.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const b=stage.getBoundingClientRect(); tiltTo((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5); });
@@ -563,12 +591,13 @@ $('#detailGrid').innerHTML=DETAILS.map(d=>'<div class="card"><h3>'+d.h+'</h3><p>
 function setupSim(){
   const live=isLive(); $('#sim').hidden=live; if(live) return;
   const d=Math.round((Date.parse(DAY)-Date.parse(mel().date))/864e5);
+  // d<0 here means after the recovery day
   $('#simText').innerHTML = d>1 ? '<b>'+d+' days to go.</b> Drag to rehearse the day.'
     : d===1 ? '<b>Tomorrow.</b> Drag to rehearse the day.'
     : 'The day has been. Drag through it to look back.';
 }
 $('#simRange').addEventListener('input',e=>{ S.sim=+e.target.value; renderNow(); });
-$('#play').addEventListener('click',()=>{ if(S.playing){ clearInterval(S.playing); S.playing=null; $('#play').textContent='Play'; return; } $('#play').textContent='Pause'; S.playing=setInterval(()=>{ S.sim=S.sim>=1410?420:S.sim+2; renderNow(); },120); });
+$('#play').addEventListener('click',()=>{ if(S.playing){ clearInterval(S.playing); S.playing=null; $('#play').textContent='Play'; return; } $('#play').textContent='Pause'; S.playing=setInterval(()=>{ S.sim=S.sim>=2250?660:S.sim+2; renderNow(); },120); });
 
 /* ---------- views ---------- */
 const VIEWS=['today','details'];
