@@ -140,11 +140,9 @@ ol.tl{list-style:none;margin:12px 0 0;padding:0}
 .ev.job h3::after{content:"Your job";font:italic 14px "EB Garamond",serif;color:var(--bg);background:var(--olive);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap}
 .earlier button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;padding:0;font-size:17px;color:var(--soft);font-style:italic}
 .earlier span{font-style:normal;font-size:15px}
-.dayline{list-style:none;margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-family:'Pinyon Script',cursive;font-size:26px;color:var(--ink)}
-/* the Villa and Day Room sit past the carpark, off the drawn map */
-.zone{position:absolute;border:1.5px dashed rgba(29,23,20,.4);border-radius:50%;pointer-events:none;transition:background .6s,border-color .6s}
-.zone.live{background:color-mix(in srgb,var(--olive) 24%,transparent);border:1.5px solid var(--olive)}
-.maplbl{position:absolute;transform:translateX(-50%);font-family:'Pinyon Script',cursive;font-size:calc(var(--mw,400px)*.027);line-height:1;text-align:center;white-space:nowrap;color:#1d1714;pointer-events:none}
+body[data-view="recovery"] #sim{display:none!important}
+.edgeglow{animation:edgeglow 3.2s ease-in-out infinite}
+@keyframes edgeglow{50%{opacity:.6}}
 .nowline{display:flex;align-items:center;gap:10px;color:var(--olive);font-size:15px;font-style:italic;margin:-1px 0}
 .nowline::after{content:"";flex:1;height:1px;background:var(--olive)}
 
@@ -205,7 +203,7 @@ details[open] summary span::after{transform:rotate(90deg)}
 
 /* ---------- nav ---------- */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav div{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 nav a{display:grid;justify-items:center;gap:1px;padding:9px 0 7px;font-size:14px;color:var(--soft);text-decoration:none;min-height:56px}
 nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
 nav a[aria-current=page]{color:var(--ink)}
@@ -295,7 +293,7 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
     <span id="simText"></span>
     <div class="row">
       <button id="play">Play</button>
-      <input type="range" id="simRange" min="660" max="2250" step="1" aria-label="Rehearse a time of day">
+      <input type="range" id="simRange" min="660" max="1410" step="1" aria-label="Rehearse a time of day">
       <output id="simVal"></output>
     </div>
   </div>
@@ -321,6 +319,12 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
     <ol class="tl" id="list"></ol>
   </section>
 
+  <section id="recovery">
+    <h2>Recovery</h2>
+    <p class="small" style="margin:-4px 0 14px">Wednesday 9 December</p>
+    <ol class="tl" id="recList"></ol>
+  </section>
+
   <section id="details">
     <h2>Details</h2>
     <div class="grid" id="detailGrid"></div>
@@ -330,6 +334,7 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
 
 <nav aria-label="Sections"><div>
   <a href="#today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>The Day</a>
+  <a href="#recovery"><svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3"/></svg>Recovery</a>
   <a href="#details"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Details</a>
 </div></nav>
 
@@ -350,8 +355,8 @@ const LOC = {
   suite:{n:'Wedding Suite', pin:'barn', d:'At The Barn. The wedding party gathers here from 6:45pm to get ready for the entrance.'},
   carpark:{n:'Carpark', x:842, y:425, r:125, d:'Parking on site. Please book taxis ahead; Ubers are limited out here.'},
   entry:{n:'Entry', x:560, y:948, r:85, d:'The entry drive from St Huberts Road.'},
-  villa:{n:'The Villa', x:865, y:548, r:70, d:'Past the carpark, off the drawn map. The groomsmen get ready here, and walk to The Chapel at 4:30pm.'},
-  dayroom:{n:'Day Room', pin:'villa', d:'Past the carpark, off the drawn map. Open from 7:30am. Drop the car in the Day Room carpark.'},
+  villa:{n:'The Villa', edge:1, d:'Off the map, to the right. The groomsmen get ready here, and walk to The Chapel at 4:30pm.'},
+  dayroom:{n:'Day Room', edge:1, d:'Off the map, to the right. Open from 7:30am. Drop the car in the Day Room carpark.'},
   tuscan:{n:'Tuscan Suite', d:'Not on the venue map. Check-in from 1:00pm. Ask about access to the Villa.'},
   meletos:{n:'Meletos', d:'Not on the venue map. Breakfast on Wednesday, 8:00 to 9:30am.'},
   cellar:{n:'Cellar door', d:'Not on the venue map. Recovery drinks on Wednesday from about 11:30am.'}
@@ -364,11 +369,10 @@ const ROUTES = {
   'vines-barn':'M540 100C470 160 380 250 372 330C402 382 452 402 525 410',
   'entry-chapel':'M565 960C470 880 360 820 270 705C185 600 55 480 38 340',
   'carpark-barn':'M780 430C730 446 680 444 620 412',
-  'villa-chapel':'M865 548C850 505 790 470 700 446C600 430 470 450 372 330C330 305 230 322 150 300'
+  'villa-chapel':'M946 500C870 498 790 478 700 446C600 430 470 450 372 330C330 305 230 322 150 300'
 };
 
-// t start, e end (times past 24:00 are Wednesday 9 Dec), ap approximate, mc = MC only, job = Jordan's job, tbc = still to confirm
-// say = MC lines [lead, words]; cue = MC note
+// t start, e end, ap approximate, tbc = still to confirm
 const EV = [
   {t:'07:30',e:'12:30',title:'The Day Room opens',loc:'dayroom'},
   {t:'11:30',e:'12:30',title:'Leave The Lakes'},
@@ -411,10 +415,13 @@ const EV = [
   {t:'22:00',e:'22:45',title:'Photo and video coverage ends',loc:'barn'},
   {t:'22:45',e:'22:50',title:'Last song',loc:'barn'},
   {t:'22:50',e:'23:00',title:'Sparkler farewell',loc:'barn',note:'Follow the Stones team outside and form two lines.'},
-  {t:'23:00',e:'23:30',title:'Reception ends',loc:'carpark',from:'barn',note:'Taxis booked ahead; Ubers are limited out here.'},
+  {t:'23:00',e:'23:30',title:'Reception ends',loc:'carpark',from:'barn',note:'Taxis booked ahead; Ubers are limited out here.'}
+];
+// Wednesday 9 December, on its own tab. Times past 24:00 are Wednesday.
+const REC = [
   {t:'32:00',e:'33:30',title:'Breakfast at Meletos',loc:'meletos',note:'Go in your own time. Continental and oriental breakfast.'},
   {t:'35:00',e:'35:30',title:'Check out of the Villa, load the cars',loc:'villa'},
-  {t:'35:30',e:'37:30',ap:1,title:'Recovery drinks',loc:'cellar',note:'Meet at the cellar door.'}
+  {t:'35:30',e:'37:30',title:'Recovery drinks',loc:'cellar',note:'Meet at the cellar door, from about 11:30am.'}
 ];
 const DETAILS = [
   {h:'Arrival',p:'Guests are asked to arrive at 4:45pm for a 5:00pm ceremony at The Chapel.'},
@@ -446,7 +453,7 @@ const off = i => S.shifts.reduce((a,s)=> mins(EV[i].t)>=s.from ? a+s.by : a, 0);
 const evs = () => EV.map((e,i)=>({...e,i,s:mins(e.t)+off(i),f:mins(e.e)+off(i),o:off(i)})).sort((a,b)=>a.s-b.s||a.i-b.i);
 const where = k => k && LOC[k] ? LOC[k].n : '';
 const pinOf = k => k && LOC[k] ? (LOC[k].pin||(LOC[k].x!=null?k:null)) : null;
-const routeOf = e => { if(!e||!e.from) return null; const a=pinOf(e.from), b=pinOf(e.loc); return ROUTES[a+'-'+b] ? {d:ROUTES[a+'-'+b],from:e.from,to:e.loc} : null; };
+const routeOf = e => { if(!e||!e.from) return null; const a=pinOf(e.from)||e.from, b=pinOf(e.loc)||e.loc; return ROUTES[a+'-'+b] ? {d:ROUTES[a+'-'+b],from:e.from,to:e.loc} : null; };
 const state = () => {
   const n=nowMin(), list=evs();
   const live=list.filter(e=>n>=e.s && n<e.f);
@@ -520,13 +527,12 @@ function renderNow(){
 /* ---------- order of the day ---------- */
 function renderList(){
   const {n,list,cur}=state();
-  let h='', lined=false; S.wedLine=0;
+  let h='', lined=false;
   const done=list.filter(e=>e.f<=n&&!(cur&&cur.i===e.i));
   if(done.length) h+='<li class="earlier"><button id="earlierBtn" aria-expanded="'+!!S.showPast+'">'+(S.showPast?'Hide earlier':'Earlier today')+' <span>'+done.length+' done</span></button></li>';
   list.forEach(e=>{
     if(!S.showPast&&e.f<=n&&!(cur&&cur.i===e.i)) return;
     if(!lined && e.s>n){ lined=true; if(!cur) h+='<li class="nowline">Now, '+f12(n)+'</li>'; }
-    if(e.s>=1440&&!S.wedLine){ S.wedLine=1; h+='<li class="dayline">Recovery · Wednesday 9 December</li>'; }
     const [tm,ap]=hm(e.s), past=e.f<=n, isCur=cur&&cur.i===e.i;
     h+='<li class="ev'+(past?' past':'')+(isCur?' cur':'')+'" id="ev'+e.i+'">'+
       '<div class="t">'+(e.ap?'~':'')+tm+'<small>'+ap+'</small>'+(e.o?'<s>'+f12(mins(e.t))+'</s>':'')+'</div>'+
@@ -542,11 +548,13 @@ function renderList(){
 /* ---------- the map ---------- */
 const MW=946, MH=990;
 const PINS=Object.keys(LOC).filter(k=>LOC[k].x!=null);
-$('#pins').innerHTML='<span class="zone" id="villaZone" style="left:'+(790/MW*100)+'%;top:'+(478/MH*100)+'%;width:'+(150/MW*100)+'%;height:'+(108/MH*100)+'%"></span><span class="maplbl" style="left:'+(865/MW*100)+'%;top:'+(488/MH*100)+'%">The Villa<br>&amp; Day Room</span>'+PINS.map(k=>'<button class="pin" data-pin="'+k+'" style="left:'+(LOC[k].x/MW*100)+'%;top:'+(LOC[k].y/MH*100)+'%" aria-label="'+LOC[k].n+'"><span class="lb"></span></button>').join('');
+$('#pins').innerHTML=PINS.map(k=>'<button class="pin" data-pin="'+k+'" style="left:'+(LOC[k].x/MW*100)+'%;top:'+(LOC[k].y/MH*100)+'%" aria-label="'+LOC[k].n+'"><span class="lb"></span></button>').join('');
 const plane=$('#plane'), stage=$('#stage'), tilt=$('#tilt');
 let raf=0, litKey='';
 function light(k){
   const lit=$('#lit'), g=$('#glow');
+  // somewhere off the drawn map (the Villa, the Day Room): glow in from the right edge, past the lake
+  if(k==='edge'){ lit.style.clipPath='circle(0px at 50% 50%)'; g.innerHTML='<defs><radialGradient id="eg"><stop offset="0" style="stop-color:var(--olive);stop-opacity:.75"/><stop offset=".5" style="stop-color:var(--olive);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--olive);stop-opacity:0"/></radialGradient></defs><ellipse class="edgeglow" cx="990" cy="420" rx="200" ry="320" fill="url(#eg)"/>'; return; }
   if(!k||!LOC[k]||LOC[k].x==null){ lit.style.clipPath='circle(0px at 50% 50%)'; g.innerHTML=''; return; }
   const L=LOC[k], W=plane.clientWidth||1, sc=W/MW;
   lit.style.clipPath='circle('+(L.r*sc).toFixed(1)+'px at '+(L.x*sc).toFixed(1)+'px '+(L.y*sc).toFixed(1)+'px)';
@@ -554,10 +562,9 @@ function light(k){
 }
 function renderMap(){
   const {n,cur,next,list}=state();
-  const ev=cur||next, live=ev&&pinOf(ev.loc);
+  const ev=cur||next, live=ev&&pinOf(ev.loc), edge=!live&&ev&&ev.loc&&LOC[ev.loc]&&LOC[ev.loc].edge?'edge':null;
   document.querySelectorAll('.pin').forEach(p=>{ const k=p.dataset.pin; p.classList.toggle('live',k===live); p.querySelector('.lb').textContent=cur?'Now':'Next'; });
-  $('#villaZone').classList.toggle('live',live==='villa');
-  if(live!==litKey){ litKey=live; light(live); }
+  if((live||edge)!==litKey){ litKey=live||edge; light(litKey); }
   const k=S.sel||(ev&&ev.loc&&LOC[ev.loc]?ev.loc:null);
   if(k){
     const l=LOC[k];
@@ -584,6 +591,15 @@ stage.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; co
 stage.addEventListener('pointerleave',()=>tiltTo(0,0));
 document.addEventListener('click',e=>{ const b=e.target.closest('#now .where,.ev .loc'); if(!b) return; S.sel=b.dataset.loc; clearTimeout(pick.h); pick.h=setTimeout(()=>{ S.sel=null; renderMap(); },20000); renderMap(); $('#mapwrap').scrollIntoView({behavior:'smooth',block:'start'}); });
 
+/* ---------- recovery day ---------- */
+function renderRec(){
+  const n=nowMin(), list=REC.map((e,i)=>({...e,i,s:mins(e.t),f:mins(e.e)}));
+  const h=list.map(e=>{ const [tm,ap]=hm(e.s), past=e.f<=n, cur=n>=e.s&&n<e.f;
+    return '<li class="ev'+(past?' past':'')+(cur?' cur':'')+'"><div class="t">'+(e.ap?'~':'')+tm+'<small>'+ap+'</small></div><div><h3>'+e.title+(cur?'<span class="tbc">now</span>':'')+'</h3>'+
+      (e.loc?'<div class="who">'+where(e.loc)+'</div>':'')+(e.note?'<p class="note">'+e.note+'</p>':'')+'</div></li>'; }).join('');
+  if(h!==renderRec.h){ renderRec.h=h; $('#recList').innerHTML=h; }
+}
+
 /* ---------- details ---------- */
 $('#detailGrid').innerHTML=DETAILS.map(d=>'<div class="card"><h3>'+d.h+'</h3><p>'+d.p+'</p>'+(d.link?'<p><a href="'+d.link[1]+'" target="_blank" rel="noopener">'+d.link[0]+'</a></p>':'')+'</div>').join('');
 
@@ -597,14 +613,14 @@ function setupSim(){
     : 'The day has been. Drag through it to look back.';
 }
 $('#simRange').addEventListener('input',e=>{ S.sim=+e.target.value; renderNow(); });
-$('#play').addEventListener('click',()=>{ if(S.playing){ clearInterval(S.playing); S.playing=null; $('#play').textContent='Play'; return; } $('#play').textContent='Pause'; S.playing=setInterval(()=>{ S.sim=S.sim>=2250?660:S.sim+2; renderNow(); },120); });
+$('#play').addEventListener('click',()=>{ if(S.playing){ clearInterval(S.playing); S.playing=null; $('#play').textContent='Play'; return; } $('#play').textContent='Pause'; S.playing=setInterval(()=>{ S.sim=S.sim>=1410?660:S.sim+2; renderNow(); },120); });
 
 /* ---------- views ---------- */
-const VIEWS=['today','details'];
+const VIEWS=['today','recovery','details'];
 function show(v){
   const toMap=v==='map';
   if(!VIEWS.includes(v)) v='today';
-  VIEWS.forEach(x=>$('#'+x).classList.toggle('on',x===v));
+  VIEWS.forEach(x=>$('#'+x).classList.toggle('on',x===v)); document.body.dataset.view=v;
   document.querySelectorAll('nav a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v); }catch(e){}
   window.scrollTo(0,0);
@@ -613,8 +629,8 @@ function show(v){
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(a.getAttribute('href').slice(1)); }));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
-setupSim(); renderNow(); show(location.hash.slice(1));
-setInterval(()=>{ renderNow(); if(isLive()===!$('#sim').hidden) setupSim(); },1000);
+setupSim(); renderNow(); renderRec(); show(location.hash.slice(1)||(mel().date===DAY2?'recovery':'today'));
+setInterval(()=>{ renderNow(); renderRec(); if(isLive()===!$('#sim').hidden) setupSim(); },1000);
 }
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
