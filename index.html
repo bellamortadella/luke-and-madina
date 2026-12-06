@@ -483,7 +483,7 @@ const drawn=()=>(document.fonts&&document.fonts.ready ? Promise.race([document.f
   snd.addEventListener('click',e=>{ e.stopPropagation(); clearTimeout(enter.h);
     if(v.muted){ setSound(true); v.currentTime=0; v.play().catch(()=>{}); } else setSound(false); });
   window.replayIntro=()=>{ clearTimeout(enter.h); intro.classList.remove('gone');
-    if(intro.classList.contains('film')){ setSound(true); v.currentTime=0; v.play().catch(()=>setSound(false)); }
+    if(intro.classList.contains('film')){ setSound(false); v.currentTime=0; v.play().catch(()=>{}); }
     else { intro.classList.remove('run'); void intro.offsetWidth; go(); } };
   v.addEventListener('error',fallback);
   const p=v.play(); if(p&&p.catch) p.catch(fallback);
