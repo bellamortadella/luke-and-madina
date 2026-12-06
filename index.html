@@ -93,7 +93,6 @@ header .sub{font-size:14px;color:var(--soft);line-height:1.3;margin-top:2px}
 .clock{margin-left:auto;text-align:right;flex:none}
 .clock b{display:block;font-size:24px;font-weight:500;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .badge{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;border:1px solid var(--rule);color:var(--soft);white-space:nowrap}
-body.is-mc .badge{background:var(--olive);border-color:var(--olive);color:var(--bg)}
 #sim{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:15px}
 #sim .row{display:flex;align-items:center;gap:10px;margin-top:6px}
 #sim input{flex:1;accent-color:var(--olive);height:32px}
@@ -138,21 +137,12 @@ ol.tl{list-style:none;margin:12px 0 0;padding:0}
 .ev.past{opacity:.45}
 .ev.cur .t{color:var(--olive)}
 .ev.cur::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--olive)}
-.ev.job h3::after{content:"Your job";font:italic 14px "EB Garamond",serif;color:var(--bg);background:var(--olive);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap}
 .earlier button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;padding:0;font-size:17px;color:var(--soft);font-style:italic}
 .earlier span{font-style:normal;font-size:15px}
 .nowline{display:flex;align-items:center;gap:10px;color:var(--olive);font-size:15px;font-style:italic;margin:-1px 0}
 .nowline::after{content:"";flex:1;height:1px;background:var(--olive)}
-.mc{display:none}
-body.is-mc .mc{display:block}
-body.is-mc .party-only{display:none}
-.say{margin:10px 0 0;padding:10px 14px;border-left:2px solid var(--olive);background:var(--tint);border-radius:0 10px 10px 0}
-.say p{margin:0 0 6px;font-style:italic;font-size:18px;line-height:1.4}
-.say p:last-child{margin:0}
-.say .lead{display:block;font-style:normal;font-size:14px;color:var(--soft)}
-.cue{font-size:15px;margin:8px 0 0;color:var(--soft)}
 
-/* ---------- MC panels ---------- */
+/* ---------- panels ---------- */
 .panel{border:1px solid var(--rule);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
 .checks{list-style:none;margin:8px 0 0;padding:0}
 summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:32px}
@@ -220,19 +210,6 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
 .sheet.on{display:flex}
 .sheet form{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
 .sheet input{width:100%;font-size:24px;letter-spacing:.3em;text-align:center;padding:10px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);margin:12px 0}
-#cueCards{position:fixed;inset:0;z-index:40;background:#2b221e;color:#f4efe9;display:none;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-#cueCards.on{display:flex}
-#cueCards .top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--foil);font-size:16px}
-#cueCards .body{flex:1;overflow:auto;display:grid;align-content:center;max-width:760px;margin:0 auto;width:100%;padding:18px 0}
-#cueCards h2{font:500 clamp(30px,6vw,46px)/1.1 "EB Garamond",serif;color:#fff;margin:0}
-#cueCards .at{font:400 30px/1.2 "Pinyon Script",cursive;color:var(--foil);margin:2px 0 14px}
-#cueCards .say{background:none;border-left-color:#b9c26c;padding:4px 0 4px 18px}
-#cueCards .say p{font-size:clamp(23px,4.4vw,32px);line-height:1.35;margin-bottom:16px}
-#cueCards .say .lead{color:var(--foil);font-size:16px}
-#cueCards .cue{color:var(--foil);font-size:17px}
-#cueCards mark{background:rgba(185,194,108,.25)}
-#cueCards .btn{background:transparent;color:#f4efe9;border-color:#5b4c43}
-#cueCards .ctl{display:flex;gap:10px;justify-content:space-between;max-width:760px;margin:0 auto;width:100%}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--choc);color:#f4efe9;padding:10px 16px;border-radius:12px;font-size:15px;z-index:35;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 @media(max-width:600px){
@@ -258,7 +235,6 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
  .ev h3{font-size:20px}
  .ev .loc{font-size:21px;min-height:28px}
  .ev .note{font-size:16px}
- .say p{font-size:17px}
  .btns .btn{flex:1 1 auto}
  h2{font-size:40px}
 }
@@ -336,38 +312,12 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
       <div id="place"></div>
     </div>
     </div>
-    <div class="mc">
-      <div class="btns">
-        <button class="btn pri" id="openCue">Cue cards</button>
-        <button class="btn" id="late5">Running late +5</button>
-        <button class="btn" id="late10">+10</button>
-        <button class="btn" id="resetLate">Reset</button>
-      </div>
-      <p class="small muted" id="lateInfo" style="margin:8px 0 0"></p>
-      <details class="panel" id="jobsBox">
-        <summary><h3>My jobs</h3><span id="jobCount"></span></summary>
-        <ul class="checks" id="jobs"></ul>
-      </details>
-    </div>
     <ol class="tl" id="list"></ol>
   </section>
 
   <section id="details">
     <h2>Details</h2>
     <div class="grid" id="detailGrid"></div>
-    <div class="panel mc">
-      <h3>Still to confirm</h3>
-      <ul class="checks" id="todo"></ul>
-    </div>
-    <div class="panel">
-      <h3>MC view</h3>
-      <p class="party-only" style="margin:6px 0 0">For Jordan: scripts, cue cards and the timing controls.</p>
-      <p class="mc" style="margin:6px 0 0">Ticks and timing changes are saved on this phone only.</p>
-      <div class="btns">
-        <button class="btn pri party-only" id="mcOpen">Open MC view</button>
-        <button class="btn mc" id="mcLeave">Back to the wedding party view</button>
-      </div>
-    </div>
     <div class="btns"><button class="btn" id="replay">Replay the intro</button></div>
   </section>
 </div>
@@ -377,27 +327,12 @@ nav a[aria-current=page] svg{stroke:var(--olive)}
   <a href="#details"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Details</a>
 </div></nav>
 
-<div class="sheet" id="pinSheet" role="dialog" aria-label="Open MC view">
-  <form id="pinForm">
-    <h3>MC view</h3>
-    <p class="small muted" style="margin:4px 0 0">Enter the four-digit code.</p>
-    <input id="pinInput" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code">
-    <p class="small" id="pinMsg" style="color:var(--olive);min-height:1.4em;margin:0 0 6px"></p>
-    <div class="btns"><button class="btn pri" type="submit">Open</button><button class="btn" type="button" id="pinCancel">Cancel</button></div>
-  </form>
-</div>
-
-<div id="cueCards" role="dialog" aria-label="Cue cards">
-  <div class="top"><span id="cueMeta"></span><button class="btn" id="cueClose">Close</button></div>
-  <div class="body" id="cueBody"></div>
-  <div class="ctl"><button class="btn" id="cuePrev">Previous</button><button class="btn" id="cueNow">Now</button><button class="btn" id="cueNext">Next</button></div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
 {
 /* ================= The day ================= */
-const DAY = '2026-12-08', TZ = 'Australia/Melbourne', PIN = '0812';
+const DAY = '2026-12-08', TZ = 'Australia/Melbourne';
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=Stones+of+the+Yarra+Valley+14+St+Huberts+Road+Coldstream+VIC';
 
 // x,y are positions on the illustrated map (946 × 990). pin points at another place's marker.
@@ -423,72 +358,38 @@ const ROUTES = {
   'carpark-barn':'M780 430C730 446 680 444 620 412'
 };
 
-// t start, e end, ap approximate, mc = MC only, job = Jordan's job, tbc = still to confirm
-// say = MC lines [lead, words]; cue = MC note
+// t start, e end, ap approximate, tbc = still to confirm
 const EV = [
   {t:'07:30',e:'13:00',title:'The Day Room opens',loc:'dayroom'},
   {t:'13:00',e:'14:00',title:'Tuscan Suite check-in',loc:'tuscan'},
   {t:'14:00',e:'14:45',title:'Groomsmen photo shoot',who:'Luke and the groomsmen'},
-  {t:'14:45',e:'15:00',title:'Rings to the Day Room',loc:'dayroom',who:'Jordan',job:1},
-  {t:'15:00',e:'15:15',title:'En + Cha arrive',loc:'villa',mc:1,tbc:1},
+  {t:'14:45',e:'15:00',title:'Rings to the Day Room',loc:'dayroom',who:'Jordan'},
   {t:'16:15',e:'16:40',ap:1,title:'Gifts for Matteo, then photos'},
-  {t:'16:40',e:'16:45',ap:1,title:'Walk to The Chapel',loc:'chapel',from:'villa',who:'Luke, Jordan and the groomsmen',note:'From the villa to The Chapel.',job:1},
+  {t:'16:40',e:'16:45',ap:1,title:'Walk to The Chapel',loc:'chapel',from:'villa',who:'Luke, Jordan and the groomsmen',note:'From the villa to The Chapel.'},
   {t:'16:45',e:'17:00',title:'Guests arrive',loc:'chapel',note:'Suggested guest arrival, for a 5:00pm start.',from:'entry'},
-  {t:'16:45',e:'17:00',ap:1,title:'At the altar',loc:'chapel',who:'Jordan, Luke and Dylan',note:'Dylan then leaves to join the flower boys, Matteo and Lucius.',job:1},
-  {t:'17:00',e:'18:00',title:'Ceremony',loc:'chapel',note:'Dylan walks Matteo and Lucius down the aisle. Celebrant: Megan Thompson.',job:1},
-  {t:'18:00',e:'18:05',ap:1,title:'Group photo with the drone',loc:'chapel',note:'Straight after the ceremony, in front of The Chapel. Everyone in.',job:1,
-    cue:'Celebrant Megan Thompson will likely call this. Be ready in case she doesn\'t.',
-    say:[['','Could everyone stick around for one big group photo? We\'ll make it quick. I know what happens when you tell a room full of people there are drinks in the next building. Family and wedding party, please stay close for the next photos.']]},
+  {t:'16:45',e:'17:00',ap:1,title:'At the altar',loc:'chapel',who:'Jordan, Luke and Dylan',note:'Dylan then leaves to join the flower boys, Matteo and Lucius.'},
+  {t:'17:00',e:'18:00',title:'Ceremony',loc:'chapel',note:'Dylan walks Matteo and Lucius down the aisle. Celebrant: Megan Thompson.'},
+  {t:'18:00',e:'18:05',ap:1,title:'Group photo with the drone',loc:'chapel',note:'Straight after the ceremony, in front of The Chapel. Everyone in.'},
   {t:'18:05',e:'18:45',ap:1,title:'Cocktail hour',loc:'dairy',from:'chapel',note:'Drinks, canapés and gelati. Madina and Luke join before their wedding shoots.'},
   {t:'18:15',e:'18:30',ap:1,title:'Family photos',loc:'vines',from:'dairy',who:'Family and wedding party',note:'Among the vines near The Dairy.'},
-  {t:'18:30',e:'18:45',ap:1,title:'MC to The Barn',loc:'barn',from:'vines',mc:1,job:1,note:'Meet the coordinator, test the mic, MC briefing.'},
-  {t:'18:45',e:'18:55',title:'Guests take their seats',loc:'barn',from:'dairy',note:'Wedding party portraits may overlap with seating.',
-    cue:'The coordinators may do this. If not:',
-    say:[['','If you could take your drinks and make your way into The Barn, we\'ll get things started shortly. If you\'ve forgotten your table number, now\'s a good time to make a very confident guess.']]},
+  {t:'18:45',e:'18:55',title:'Guests take their seats',loc:'barn',from:'dairy',note:'Wedding party portraits may overlap with seating.'},
   {t:'18:55',e:'19:00',title:'Wedding party on standby',loc:'suite',who:'Wedding party',note:'In the Private Suite by 6:55pm, ready for the entrance.'},
-  {t:'18:55',e:'19:00',title:'Welcome and housekeeping',loc:'barn',job:1,note:'Napkins ready: everyone twirls them as the wedding party comes in.',
-    cue:'Madina asked for guests to welcome everyone in with a napkin twirl.',
-    say:[['','Good evening, everyone! I\'m Jordan. Madina and Luke have trusted me with a microphone and a schedule. I\'m taking the schedule very seriously. On their behalf, thanks for being here to celebrate with them. The toilets are [location], and [dance floor note]. In a moment the wedding party will come in, so grab your napkin and get ready to twirl it.']]},
-  {t:'19:00',e:'19:10',title:'Wedding party entrance',loc:'barn',job:1,note:'Parents, then the bridal party, then Madina and Luke.',
-    cue:'Announce in this order: parents, bridal party, newlyweds. Dance in with the bridal party where possible.',
-    say:[['','Let\'s give a big welcome to [names in entrance order]!'],['Once they\'re in and the music is ready','All right, that was the warm-up. On your feet for the reason we\'re all here. Madina and Luke!']]},
+  {t:'18:55',e:'19:00',title:'Welcome and housekeeping',loc:'barn',note:'Napkins ready: everyone twirls them as the wedding party comes in.'},
+  {t:'19:00',e:'19:10',title:'Wedding party entrance',loc:'barn',note:'Parents, then the bridal party, then Madina and Luke.'},
   {t:'19:10',e:'19:50',title:'Entrée served',loc:'barn'},
-  {t:'19:50',e:'19:58',title:'Family speeches',loc:'barn',note:'Trish, then Andrew and Marie.',
-    say:[['','We\'re starting with the people who\'ve known the couple longest and have the photos to prove it. First up, please welcome Madina\'s mum, Trish.'],['After Trish','Thank you, Trish. Now please welcome Luke\'s parents, Andrew and Marie.']]},
-  {t:'19:58',e:'20:00',ap:1,title:'Mother–son dance',loc:'barn',who:'Luke and Marie',
-    say:[['','Thank you, Andrew and Marie. Luke and Marie, the dance floor is yours.'],['Afterwards','That\'s the formal part done for now. Relax, enjoy dinner and have a mingle. No more formalities for a little while.']]},
+  {t:'19:50',e:'19:58',title:'Family speeches',loc:'barn',note:'Trish, then Andrew and Marie.'},
+  {t:'19:58',e:'20:00',ap:1,title:'Mother–son dance',loc:'barn',who:'Luke and Marie'},
   {t:'19:54',e:'20:19',ap:1,title:'Golden-hour photos and video',who:'Madina and Luke',tbc:1,note:'HeyJack is scheduled for around 8:10pm.'},
   {t:'20:00',e:'20:45',title:'Mains served',loc:'barn'},
-  {t:'20:45',e:'20:58',title:'Speeches',loc:'barn',job:1,note:'Best men Dylan and Jordan, then Tamina, then Madina and Luke.',
-    cue:'Still to confirm: who introduces Jordan\'s best man speech.',
-    say:[['','Up next are Luke\'s brothers and best men, Dylan and Jordan. I\'ve been told they\'ve narrowed it down to the stories they\'re allowed to tell.'],['Then','Please welcome Madina\'s sister and bridesmaid, Tamina.'],['Then','And now, after hearing from both families, Madina and Luke finally get the right of reply.']]},
-  {t:'20:58',e:'21:00',ap:1,title:'Mother–daughter dance',loc:'barn',who:'Madina and Trish',
-    say:[['','Thank you both. Madina and Trish, would you please join us on the dance floor for your mother–daughter dance?']]},
-  {t:'21:00',e:'21:05',title:'Cake cutting',loc:'barn',note:'Everyone gathers around the dance floor.',
-    say:[['','Could everyone gather around the dance floor? Madina and Luke are about to make the one cut we\'ve all been looking forward to.']]},
-  {t:'21:05',e:'21:15',title:'First dance, then the floor opens',loc:'barn',
-    say:[['','Please welcome Madina and Luke to the dance floor for their first dance.'],['Once they finish','Give them a big hand! The dance floor\'s open. If you\'ve been waiting for someone else to go first, they just did.']]},
-  {t:'21:05',e:'21:15',ap:1,title:'Dogo Dance',loc:'barn',tbc:1,mc:1},
+  {t:'20:45',e:'20:58',title:'Speeches',loc:'barn',note:'Best men Dylan and Jordan, then Tamina, then Madina and Luke.'},
+  {t:'20:58',e:'21:00',ap:1,title:'Mother–daughter dance',loc:'barn',who:'Madina and Trish'},
+  {t:'21:00',e:'21:05',title:'Cake cutting',loc:'barn',note:'Everyone gathers around the dance floor.'},
+  {t:'21:05',e:'21:15',title:'First dance, then the floor opens',loc:'barn'},
   {t:'21:15',e:'22:00',title:'Dessert served',loc:'barn'},
   {t:'22:00',e:'22:45',title:'Photo and video coverage ends',loc:'barn'},
-  {t:'22:45',e:'22:50',title:'Last song',loc:'barn',
-    say:[['','One last song, everyone. If you\'ve been saving your best moves, this is a very late time to be shy.']]},
-  {t:'22:50',e:'22:55',ap:1,title:'Garter removal',loc:'barn',tbc:1,mc:1},
-  {t:'22:50',e:'23:00',title:'Sparkler farewell',loc:'barn',note:'Follow the Stones team outside and form two lines.',
-    say:[['','Thanks for celebrating with Madina and Luke tonight. Please follow the Stones team to [exit location] and form two lines for their sparkler farewell. The team will let us know when it\'s time.']]},
+  {t:'22:45',e:'22:50',title:'Last song',loc:'barn'},
+  {t:'22:50',e:'23:00',title:'Sparkler farewell',loc:'barn',note:'Follow the Stones team outside and form two lines.'},
   {t:'23:00',e:'23:30',title:'Reception ends',loc:'carpark',from:'barn',note:'Taxis booked ahead; Ubers are limited out here.'}
-];
-const JOBS = [
-  ['2:45pm','Bring the rings to the Day Room'],['~4:40pm','Walk from the villa to The Chapel with Luke and the groomsmen'],
-  ['5:00pm','Stand at the altar with Luke and Dylan'],['~6:00pm','Be ready to call the group drone photo if the celebrant doesn\'t'],
-  ['~6:30pm','After family photos, go to The Barn: meet the coordinator, test the mic, MC briefing'],['6:55pm','Welcome guests; napkins ready to twirl'],
-  ['7:00pm','Dance in with the bridal party where possible'],['8:45pm','Best man speech with Dylan'],['All night','Every MC announcement']
-];
-const TODO = [
-  'Who "En + Cha" are, arriving at the villa at 3:00pm','What the Dogo Dance is and exactly when it happens','Toilet location for the welcome',
-  'The middle welcome note ("___ dance floor")','Names in entrance order for the 7:00pm announcement','Exit location for the sparkler arch',
-  'Garter removal: yes or no','Who introduces Jordan\'s best man speech while he\'s also MC',
-  'With the venue: where golden-hour photos fall around the family speeches and mother–son dance, and that the mother–daughter dance fits before the 9:00pm cake cutting'
 ];
 const DETAILS = [
   {h:'Arrival',p:'Guests are asked to arrive at 4:45pm for a 5:00pm ceremony at The Chapel.'},
@@ -501,7 +402,7 @@ const DETAILS = [
 
 const $ = s => document.querySelector(s);
 const store = (k,v) => { try{ if(v===undefined) return JSON.parse(localStorage.getItem('lm2-'+k)); localStorage.setItem('lm2-'+k,JSON.stringify(v)); }catch(e){ return null; } };
-const S = {mc:!!store('mc'), shifts:store('shifts')||[], ticks:store('ticks')||{}, sim:1088, playing:null, sel:null, cue:0, key:'', zoom:null};
+const S = {shifts:[], sim:1088, playing:null, sel:null, key:'', zoom:null};
 const pad = n => String(n).padStart(2,'0');
 const mins = t => { const [h,m]=t.split(':'); return +h*60 + +m; };
 const hm = m => { m=Math.round(m); let h=Math.floor(m/60)%24; const ap=h>=12?'pm':'am'; h=h%12||12; return [h+':'+pad(m%60),ap]; };
@@ -517,7 +418,7 @@ const isLive = () => mel().date===DAY;
 const nowMin = () => isLive() ? mel().min : S.sim;
 
 const off = i => S.shifts.reduce((a,s)=> mins(EV[i].t)>=s.from ? a+s.by : a, 0);
-const evs = () => EV.map((e,i)=>({...e,i,s:mins(e.t)+off(i),f:mins(e.e)+off(i),o:off(i)})).filter(e=>S.mc||!e.mc).sort((a,b)=>a.s-b.s||a.i-b.i);
+const evs = () => EV.map((e,i)=>({...e,i,s:mins(e.t)+off(i),f:mins(e.e)+off(i),o:off(i)})).sort((a,b)=>a.s-b.s||a.i-b.i);
 const where = k => k && LOC[k] ? LOC[k].n : '';
 const pinOf = k => k && LOC[k] ? (LOC[k].pin||(LOC[k].x!=null?k:null)) : null;
 const routeOf = e => { if(!e||!e.from) return null; const a=pinOf(e.from), b=pinOf(e.loc); return ROUTES[a+'-'+b] ? {d:ROUTES[a+'-'+b],from:e.from,to:e.loc} : null; };
@@ -557,13 +458,8 @@ const drawn=()=>(document.fonts&&document.fonts.ready ? Promise.race([document.f
   setTimeout(()=>{ if(!done) fallback(); },3000);
 }
 
-/* ---------- mode ---------- */
-const setMode=on=>{ S.mc=on; store('mc',on); document.body.classList.toggle('is-mc',on); $('#modeBadge').textContent=on?'MC':'Wedding party'; S.key=''; renderNow(); renderMap(); };
-$('#mcOpen').addEventListener('click',()=>{ $('#pinSheet').classList.add('on'); $('#pinMsg').textContent=''; $('#pinInput').value=''; setTimeout(()=>$('#pinInput').focus(),50); });
-$('#pinCancel').addEventListener('click',()=>$('#pinSheet').classList.remove('on'));
-$('#pinForm').addEventListener('submit',e=>{ e.preventDefault(); if($('#pinInput').value===PIN){ $('#pinSheet').classList.remove('on'); setMode(true); show('today'); toast('MC view is open'); } else $('#pinMsg').textContent='That code isn\'t right.'; });
+/* ---------- replay ---------- */
 $('#replay').addEventListener('click',()=>window.replayIntro&&window.replayIntro());
-$('#mcLeave').addEventListener('click',()=>{ setMode(false); toast('Wedding party view'); });
 
 /* ---------- now card ---------- */
 function renderNow(){
@@ -588,10 +484,9 @@ function renderNow(){
   const r=routeOf(ev);
   if(r) ex.push('<p class="walk">Walk from '+where(r.from)+' to '+where(r.to)+'.</p>');
   also.forEach(a=>ex.push('<p>Also now: '+a.title+(a.who?' ('+a.who+')':'')+'</p>'));
-  if(S.mc){ const c=list.find(e=>e.say&&e.f>n); if(c) ex.push('<p>Next announcement: <b>'+c.title+'</b> '+(c.s>n?'in '+dur(c.s-n):'now')+'</p>'); }
   if(ex.length) h+='<div class="extra">'+ex.join('')+'</div>';
   $('#now').innerHTML=h;
-  const key=(cur?cur.i:'-')+'|'+(next?next.i:'-')+'|'+S.mc+'|'+S.shifts.length;
+  const key=(cur?cur.i:'-')+'|'+(next?next.i:'-')+'|'+S.shifts.length;
   if(key!==S.key){ S.key=key; renderList(); renderMap(); }
   if(!isLive()){ $('#simVal').textContent=f12(S.sim); $('#simRange').value=S.sim; }
 }
@@ -606,47 +501,16 @@ function renderList(){
     if(!S.showPast&&e.f<=n&&!(cur&&cur.i===e.i)) return;
     if(!lined && e.s>n){ lined=true; if(!cur) h+='<li class="nowline">Now, '+f12(n)+'</li>'; }
     const [tm,ap]=hm(e.s), past=e.f<=n, isCur=cur&&cur.i===e.i;
-    const say = S.mc&&e.say ? '<div class="say">'+e.say.map(l=>'<p>'+(l[0]?'<span class="lead">'+l[0]+':</span>':'')+'“'+marks(l[1])+'”</p>').join('')+'</div>' : '';
-    h+='<li class="ev'+(past?' past':'')+(isCur?' cur':'')+(S.mc&&e.job?' job':'')+'" id="ev'+e.i+'">'+
+    h+='<li class="ev'+(past?' past':'')+(isCur?' cur':'')+'" id="ev'+e.i+'">'+
       '<div class="t">'+(e.ap?'~':'')+tm+'<small>'+ap+'</small>'+(e.o?'<s>'+f12(mins(e.t))+'</s>':'')+'</div>'+
       '<div><h3>'+e.title+(e.tbc?'<span class="tbc">to confirm</span>':'')+'</h3>'+
       (e.loc?'<button class="loc" data-loc="'+e.loc+'">'+where(e.loc)+'</button>':'')+
       (e.who?'<div class="who">'+e.who+'</div>':'')+
-      (e.note?'<p class="note">'+e.note+'</p>':'')+
-      (S.mc&&e.cue?'<p class="cue">'+e.cue+'</p>':'')+say+'</div></li>';
+      (e.note?'<p class="note">'+e.note+'</p>':'')+'</div></li>';
   });
   $('#list').innerHTML=h;
   const eb=$('#earlierBtn'); if(eb) eb.onclick=()=>{ S.showPast=!S.showPast; renderList(); };
-  const tot=S.shifts.reduce((a,s)=>a+s.by,0);
-  $('#lateInfo').textContent= tot ? 'Everything still to come is running '+tot+' min behind. Planned times are crossed out.' : 'Running to the planned times.';
 }
-
-/* ---------- MC: jobs, to-confirm, running late ---------- */
-const checks=(id,items,pre)=>{ $(id).innerHTML=items.map((it,k)=>{ const key=pre+k, on=!!S.ticks[key]; const t=Array.isArray(it)?'<b>'+it[0]+'</b>':''; return '<li><label><input type="checkbox" data-k="'+key+'"'+(on?' checked':'')+'>'+t+'<span>'+(Array.isArray(it)?it[1]:it)+'</span></label></li>'; }).join(''); };
-checks('#jobs',JOBS,'j'); checks('#todo',TODO,'q');
-const jobCount=()=>{ const d=JOBS.filter((_,k)=>S.ticks['j'+k]).length; $('#jobCount').textContent=d+' of '+JOBS.length+' done'; };
-jobCount();
-document.addEventListener('change',e=>{ const k=e.target.dataset&&e.target.dataset.k; if(!k) return; if(e.target.checked) S.ticks[k]=1; else delete S.ticks[k]; store('ticks',S.ticks); jobCount(); });
-const shift=by=>{ const n=nowMin(); const up=EV.map((e,i)=>({o:mins(e.t),s:mins(e.t)+off(i)})).filter(x=>x.s>n); if(!up.length) return toast('Nothing left to move'); S.shifts.push({from:Math.min(...up.map(x=>x.o)),by}); store('shifts',S.shifts); S.key=''; renderNow(); toast('Everything ahead moved '+by+' min later'); };
-$('#late5').addEventListener('click',()=>shift(5));
-$('#late10').addEventListener('click',()=>shift(10));
-$('#resetLate').addEventListener('click',()=>{ S.shifts=[]; store('shifts',[]); S.key=''; renderNow(); toast('Back to the planned times'); });
-
-/* ---------- cue cards ---------- */
-const cueList=()=>evs().filter(e=>e.say);
-function renderCue(){
-  const l=cueList(); S.cue=Math.max(0,Math.min(l.length-1,S.cue)); const e=l[S.cue];
-  $('#cueMeta').textContent=(e.ap?'~':'')+f12(e.s)+' · card '+(S.cue+1)+' of '+l.length;
-  $('#cueBody').innerHTML='<h2>'+e.title+'</h2><div class="at">'+where(e.loc)+'</div>'+(e.cue?'<p class="cue">'+e.cue+'</p>':'')+
-    '<div class="say">'+e.say.map(x=>'<p>'+(x[0]?'<span class="lead">'+x[0]+':</span>':'')+'“'+marks(x[1])+'”</p>').join('')+'</div>';
-}
-const cueNow=()=>{ const n=nowMin(), l=cueList(); const k=l.findIndex(e=>e.f>n); S.cue=k<0?l.length-1:k; };
-$('#openCue').addEventListener('click',()=>{ cueNow(); renderCue(); $('#cueCards').classList.add('on'); });
-$('#cueClose').addEventListener('click',()=>$('#cueCards').classList.remove('on'));
-$('#cuePrev').addEventListener('click',()=>{ S.cue--; renderCue(); });
-$('#cueNext').addEventListener('click',()=>{ S.cue++; renderCue(); });
-$('#cueNow').addEventListener('click',()=>{ cueNow(); renderCue(); });
-document.addEventListener('keydown',e=>{ if(!$('#cueCards').classList.contains('on')) return; if(e.key==='ArrowRight'){S.cue++;renderCue();} if(e.key==='ArrowLeft'){S.cue--;renderCue();} if(e.key==='Escape') $('#cueCards').classList.remove('on'); });
 
 /* ---------- the map ---------- */
 const MW=946, MH=990;
@@ -720,7 +584,6 @@ function show(v){
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(a.getAttribute('href').slice(1)); }));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
-document.body.classList.toggle('is-mc',S.mc); $('#modeBadge').textContent=S.mc?'MC':'Wedding party';
 setupSim(); renderNow(); show(location.hash.slice(1));
 setInterval(()=>{ renderNow(); if(isLive()===!$('#sim').hidden) setupSim(); },1000);
 }
